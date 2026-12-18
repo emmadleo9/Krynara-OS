@@ -1,28 +1,17 @@
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
+$bundledNode = Join-Path $root 'tools\node-v22.23.4-win-x64'
+if (Test-Path -LiteralPath (Join-Path $bundledNode 'node.exe')) {
+    $npmBin = Join-Path $bundledNode 'node_modules\npm\bin'
+    $env:PATH = "$bundledNode;$npmBin;$env:PATH"
+    $env:LOCALAPPDATA = Join-Path $root 'app-data'
+    $env:npm_config_cache = Join-Path $root 'cache'
+    $env:TEMP = Join-Path $root 'temp'
+    $env:TMP = $env:TEMP
+    New-Item -ItemType Directory -Force -Path $env:npm_config_cache, $env:TEMP | Out-Null
+}
 $runtime = Join-Path $env:LOCALAPPDATA 'Krynara-OS\runtime'
 New-Item -ItemType Directory -Force -Path $runtime | Out-Null
-
-# --- Free the required ports (2785, 2786, 2787, 5173) -------------------------------
-# Uses PowerShell-native checks only (Get-NetTCPConnection), never findstr/netstat,
-# so a FREE port can never look like a failed command in the VS Code terminal.
-foreach ($port in @(2785, 2786, 2787, 5173)) {
-    $connections = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
-    if ($connections) {
-        $killedPids = @()
-        foreach ($connection in $connections) {
-            $owningPid = $connection.OwningProcess
-            if ($owningPid -and $owningPid -ne $PID -and $killedPids -notcontains $owningPid) {
-                $killedPids += $owningPid
-                Stop-Process -Id $owningPid -Force -ErrorAction SilentlyContinue
-            }
-        }
-        Start-Sleep -Seconds 1
-        Write-Host "[Krynara-OS] Port $port was busy, killed old process, now free" -ForegroundColor Yellow
-    } else {
-        Write-Host "[Krynara-OS] Port $port is FREE - ready" -ForegroundColor Green
-    }
-}
 
 # --- Prerequisites -----------------------------------------------------------
 if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
@@ -50,7 +39,13 @@ foreach ($directory in @('gateway', 'console')) {
         Write-Host "[Krynara-OS] Installing missing $directory dependencies..."
         Push-Location $project
         try {
-            & npm.cmd ci --no-audit --no-fund
+            $hasLockfile = (Test-Path -LiteralPath (Join-Path $project 'npm-shrinkwrap.json')) -or
+                (Test-Path -LiteralPath (Join-Path $project 'package-lock.json'))
+            if ($hasLockfile) {
+                & npm.cmd ci --no-audit --no-fund
+            } else {
+                & npm.cmd install --no-package-lock --no-audit --no-fund
+            }
             if ($LASTEXITCODE -ne 0) {
                 throw "Dependency installation failed for $directory (exit $LASTEXITCODE)."
             }
@@ -85,6 +80,5 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host '[Krynara-OS] Startup complete.'
-Write-Host '[Krynara-OS] Krynara-OS started - Open http://localhost:5173' -ForegroundColor Green
 Write-Host '[Krynara-OS] Console: http://localhost:5173'
 Write-Host '[Krynara-OS] Gateway: http://127.0.0.1:2785'

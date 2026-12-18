@@ -1,9 +1,14 @@
 $ErrorActionPreference = 'Stop'
+$root = $PSScriptRoot
+if (Test-Path -LiteralPath (Join-Path $root 'tools\node-v22.23.4-win-x64\node.exe')) {
+    $env:LOCALAPPDATA = Join-Path $root 'app-data'
+}
 $runtime = Join-Path $env:LOCALAPPDATA 'Krynara-OS\runtime'
 
 # --- Stop launcher-owned processes -------------------------------------------
 $specifications = @(
     @{ Name = 'singularity'; Entry = 'start-singularity.js' },
+    @{ Name = 'openjarvis'; Entry = 'jarvis serve' },
     @{ Name = 'ollama'; Entry = 'ollama serve' },
     @{ Name = 'gateway'; Entry = '\gateway\index.js' },
     @{ Name = 'console'; Entry = '\console\node_modules\vite\bin\vite.js' }
