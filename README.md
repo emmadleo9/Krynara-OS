@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/console-KRYNARA-212121?style=for-the-badge" alt="Console: KRYNARA" />
   <img src="https://img.shields.io/badge/model-local--LLM-AA00FF?style=for-the-badge" alt="Model: local LLM (Ollama)" />
   <img src="https://img.shields.io/badge/hud-v4.0.1.16-8AF8FF?style=for-the-badge" alt="HUD: v4.0.1.16" />
+  <img src="https://img.shields.io/badge/native--sidecar-Rust-7D2D2D?style=for-the-badge" alt="Native sidecar: Rust" />
   <img src="https://img.shields.io/badge/offline--first-212121?style=for-the-badge" alt="Offline-first" />
   <img src="https://img.shields.io/badge/status-ONLINE-00C853?style=for-the-badge" alt="Status: ONLINE" />
 </p>
@@ -67,10 +68,12 @@ flowchart LR
     U[User Devices] --> C[Console / KRYNARA HUD]
     C --> G[Gateway / OpenWA]
     C --> K[Core / OpenJarvis]
+    C --> N[Native sidecar / Rust 127.0.0.1:2790]
     G --> WA[WhatsApp]
     G --> TG[Telegram]
     G --> DC[Discord]
     G --> IG[Instagram]
+    G --> N[Native sidecar / system-stats · GDELT · GTFS-RT · ADS-B]
     C --> O[OSINT Feeds / ADS-B · USGS · GDELT · Satellites]
     K --> LLM[qwen2.5:3b · Ollama]
     G --> DB[(SQLite Persistence)]
@@ -90,8 +93,34 @@ flowchart LR
   <img src="https://img.shields.io/badge/Baileys-25D366?style=flat-square" alt="Baileys" />
   <img src="https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
   <img src="https://img.shields.io/badge/Ollama-6D28D9?style=flat-square" alt="Ollama" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Rust-7D2D2D?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/Sysinfo-000000?style=flat-square" alt="sysinfo" />
 </p>
+
+---
+
+## 🦀 Native Sidecar (`gateway/native/`)
+
+A zero-dependency Rust HTTP server on `127.0.0.1:2790` that offloads four CPU-heavy jobs from the Node gateway:
+
+| Endpoint | Purpose |
+|----------|---------|
+| `GET /health` | `{"ok":true}` |
+| `GET /system-stats` | CPU, memory, disk, battery telemetry (same JSON as `/api/system-stats`) |
+| `GET /system-processes` | Process list (`pid`, `name`, `cpu`, `memory`, `memMb`, `status`, `user`) |
+| `POST /gdelt/parse` | Raw `.zip` bytes → GeoJSON `FeatureCollection` |
+| `POST /transit/decode` | Raw GTFS-RT `.pb` bytes → vehicle array |
+| `POST /adsb/dedupe` | Aircraft array → deduped (cap 400, case-sensitive `hex`) |
+
+The Node gateway keeps every existing code path and falls back to it on any error, so the binary is strictly additive: if it is missing, fails to bind, or returns a malformed answer, behaviour is identical to today.
+
+Build and run:
+
+```bash
+cd gateway/native
+cargo build --release
+./target/release/krynara-native   # Windows: target\release\krynara-native.exe
+```
 
 ---
 
@@ -116,9 +145,14 @@ The Windows master launcher and `npm run start` use the same local gateway + con
 
 ```
 Krynara-OS/
-├── /core       OpenJarvis — local-first AI core
+├── /core        OpenJarvis — local-first AI core
 ├── /gateway     OpenWA + KRYNARA feeds — local API gateway
+│   └── /native  Krynara-native — Rust sidecar (system-stats, GDELT, GTFS-RT, ADS-B)
 ├── /console     KRYNARA — dark OLED HUD console
+│   ├── /pages       Dashboard, Devices, Diagnostics, Settings, SocialHub, WhatsAppCenter
+│   ├── /hooks       useSystemTelemetry, useTelegramStatus, useArmed, useResizable, etc.
+│   ├── /contexts    WhatsAppIntegrationContext, useTick
+│   └── /supabase    DB types, message types, WhatsApp webhook payload types
 ├── /data        Local runtime data (DB, Ollama, Redis)
 ├── /_ref_map    OSIRIS reference — map and public-feed patterns (not runtime)
 ├── /_refs       Vendored open-source references (jarvis, openwa, bspui, map)
@@ -128,7 +162,7 @@ Krynara-OS/
 └── README.md
 ```
 
-Console routes (`/` Dashboard, `/world` World View, `/weather` Weather Intel, `/feeds` News & Conflict, `/social` Social Hub, `/whatsapp` KRYNARA WhatsApp, `/scopes` Scopes & Radars, `/devices` My Devices, `/time` World Clock, `/ai-studio` AI Studio, `/settings` Settings, `/diagnostics` Diagnostics).
+Console routes (`/` Dashboard, `/world` World View, `/weather` Weather Intel, `/feeds` News & Conflict, `/social` Social Hub, `/whatsapp` KRYNARA WhatsApp, `/scopes` Scopes & Radars, `/devices` My Devices, `/time` World Clock, `/ai-studio` AI Studio, `/settings` Settings, `/diagnostics` Diagnostics). Page modules live in `console/src/pages/`; the Jarvis/Nexus panel (orb, transcript, language select, call controls) renders on the right side of the HUD.
 
 ---
 
