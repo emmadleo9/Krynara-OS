@@ -1,7 +1,7 @@
 # Krynara-OS — Monorepo Docker Compose
 # WhatsApp -> OpenWA (gateway:2785) -> Webhook -> OpenJarvis (core:8000) -> LLM -> OpenWA SDK reply -> Console
 #
-# Hardware target: i7-7500U, 16GB RAM, 2GB GPU -> tiny models (qwen2.5:3b), SQLite for OpenWA
+# Hardware target: i7-7500U, 16GB RAM, 2GB GPU -> tiny models (qwen2.5:1.5b), SQLite for OpenWA
 #
 # Run: docker compose up -d
 
@@ -18,9 +18,10 @@ services:
     expose:
       - "8000"
     environment:
-      - MODEL=qwen2.5:3b
-      - OPENJARVIS_MODEL=qwen2.5:3b
+      - MODEL=qwen2.5:1.5b
+      - OPENJARVIS_MODEL=qwen2.5:1.5b
       - OLLAMA_HOST=http://ollama:11434
+      - OPENJARVIS_CONFIG=/app/nexus.toml
       - WHATSAPP_VERIFY_TOKEN=krynara_verify_token
       - WHATSAPP_APP_SECRET=krynara_app_secret
       - KRYNARA_GATEWAY_URL=http://gateway:2785
@@ -30,6 +31,7 @@ services:
       - LOG_LEVEL=info
     volumes:
       - ./data/core:/app/data
+      - ./core/configs/openjarvis/nexus.toml:/app/nexus.toml:ro
     depends_on:
       ollama:
         condition: service_healthy
@@ -51,6 +53,8 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=2785
+      - KRYNARA_OPENJARVIS_URL=http://core:8000
+      - KRYNARA_OPENJARVIS_MODEL=qwen2.5:1.5b
       - LOG_LEVEL=info
       - DATABASE_TYPE=sqlite
       - DATABASE_SYNCHRONIZE=false
@@ -96,7 +100,7 @@ services:
     networks:
       - krynara
 
-  # ===== OLLAMA: Local LLM (qwen2.5:3b) =====
+  # ===== OLLAMA: Local LLM (qwen2.5:1.5b) =====
   ollama:
     image: ollama/ollama:latest
     container_name: krynara-ollama

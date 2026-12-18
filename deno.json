@@ -10,7 +10,11 @@
         "**/*.cjs"
       ],
       "exclude": [
-        "**/*"
+        "node_modules/",
+        "dist/",
+        "build/",
+        ".next/",
+        "**/node_modules/"
       ]
     },
     "rules": {
@@ -30,7 +34,11 @@
         "**/*.cjs"
       ],
       "exclude": [
-        "**/*"
+        "node_modules/",
+        "dist/",
+        "build/",
+        ".next/",
+        "**/node_modules/"
       ]
     }
   }

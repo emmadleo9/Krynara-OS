@@ -1,12 +1,11 @@
 @echo off
 setlocal
-
-title Krynara-OS MASTER START
+title Krynara-OS MASTER START v0.4
 cd /d "%~dp0"
 
 echo.
 echo  =============================================================
-echo   Krynara-OS MASTER START
+echo   Krynara-OS MASTER START v0.4
 echo   Gateway (2785) + Console (5173) + WhatsApp API routes
 echo  =============================================================
 echo.
