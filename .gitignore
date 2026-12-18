@@ -22,6 +22,7 @@ _refs/**/package-lock.json
 
 # database runtime data
 data/db/
+data/openjarvis/
 **/PG_VERSION
 **/postmaster.opts
 **/postmaster.pid
@@ -44,6 +45,7 @@ dist/
 build/
 **/target/
 *.exe
+keys.json
 
 # runtime log files (may contain secrets like bot tokens)
 *.log
