@@ -1,3 +1,4 @@
+import nexusOrbVideo from "@/assets/nexus-orb.mp4";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loadMemory, saveMemory } from "@/lib/krynara-memory";
@@ -446,7 +447,11 @@ export function NovaAssistant() {
         }}
         data-speaking={speaking || undefined}
       >
-        {open ? "×" : "◈"}
+        {open ? "×" : (
+          <span className="nexus-planet" aria-hidden="true">
+            <video className="nexus-orb-video" src={nexusOrbVideo} autoPlay loop muted playsInline preload="auto" tabIndex={-1} />
+          </span>
+        )}
       </button>
       {open && (
         <div className="nova-panel" role="dialog" aria-label="NOVA assistant">

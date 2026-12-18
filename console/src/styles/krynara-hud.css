@@ -184,6 +184,7 @@ body{overflow-x:hidden}
 .wa-pairing-code{font-size:34px;color:var(--krynara-cyan);letter-spacing:6px;text-shadow:var(--krynara-glow)}
 .wa-session-actions{display:flex;gap:10px;align-items:center}
 .offline-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--krynara-amber);color:var(--krynara-amber);background:rgba(255,200,87,.08);font-size:10px;letter-spacing:1px}
+.nexus-orb-video{position:absolute;z-index:1;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}
 
 /* ===== v17 settings + tasks ===== */
 .settings-stack{display:grid;gap:16px}
