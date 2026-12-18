@@ -31,6 +31,8 @@ data/db/
 *.mp3
 *.mov
 screenshot.png
+!console/src/assets/button-selection.mp3
+!console/src/assets/nexus-orb.mp4
 
 # env files (keep .env.example only)
 .env
