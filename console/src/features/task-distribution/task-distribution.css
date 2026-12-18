@@ -1,0 +1,43 @@
+.task-distribution-page {
+  display: grid;
+  gap: 16px;
+  max-width: 860px;
+}
+
+.task-distribution-page > .hud-frame {
+  display: grid;
+  gap: 12px;
+}
+
+.task-distribution-page p {
+  margin: 0;
+}
+
+.task-distribution-status,
+.task-distribution-copy {
+  color: var(--krynara-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.task-distribution-status strong {
+  color: var(--krynara-cyan);
+}
+
+.task-distribution-run {
+  justify-self: start;
+}
+
+.task-distribution-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.task-distribution-result {
+  padding: 10px 12px;
+  border: 1px solid var(--krynara-border);
+  color: var(--krynara-cyan);
+  background: rgba(138, 248, 255, 0.06);
+  font-size: 12px;
+}

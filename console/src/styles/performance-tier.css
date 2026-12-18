@@ -1,0 +1,239 @@
+[data-perf-tier='lite'] *,
+[data-perf-tier='lite'] *::before,
+[data-perf-tier='lite'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+[data-perf-tier='lite'] body,
+[data-perf-tier='lite'] .krynara-app {
+  background-color: var(--krynara-bg);
+  background-image: none !important;
+}
+
+[data-perf-tier='lite'] *,
+[data-perf-tier='lite'] *::before,
+[data-perf-tier='lite'] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+[data-perf-tier='lite'] .hud-frame,
+[data-perf-tier='lite'] .jarvis-panel,
+[data-perf-tier='lite'] .studio-workspace > .hud-frame,
+[data-perf-tier='lite'] .studio-options,
+[data-perf-tier='lite'] .studio-provider-panel,
+[data-perf-tier='lite'] .studio-gallery-panel,
+[data-perf-tier='lite'] .studio-console-panel {
+  background: var(--krynara-panel);
+}
+
+[data-perf-tier='lite'] .radar-sweep,
+[data-perf-tier='lite'] .cyber-lock-emitter,
+[data-perf-tier='lite'] .cyber-lock-ripple,
+[data-perf-tier='lite'] .cyber-lock-scan,
+[data-perf-tier='lite'] .nexus-voice-wave,
+[data-perf-tier='lite'] .nexus-orb-video {
+  display: none !important;
+}
+
+[data-theme='moonlight'][data-perf-tier='balanced'] .krynara-app {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-theme='moonlight'][data-perf-tier='balanced'] .krynara-app::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  opacity: 0.42;
+  background-image:
+    radial-gradient(1px 1px at 6% 14%, rgba(218, 228, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 13% 68%, rgba(218, 228, 255, 0.72) 50%, transparent 100%),
+    radial-gradient(1px 1px at 21% 38%, rgba(218, 228, 255, 0.68) 50%, transparent 100%),
+    radial-gradient(1px 1px at 29% 88%, rgba(218, 228, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 36% 19%, rgba(218, 228, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 43% 57%, rgba(218, 228, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 51% 9%, rgba(218, 228, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 58% 78%, rgba(218, 228, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 64% 34%, rgba(218, 228, 255, 0.65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 72% 91%, rgba(218, 228, 255, 0.72) 50%, transparent 100%),
+    radial-gradient(1px 1px at 79% 16%, rgba(218, 228, 255, 0.8) 50%, transparent 100%),
+    radial-gradient(1px 1px at 85% 53%, rgba(218, 228, 255, 0.72) 50%, transparent 100%),
+    radial-gradient(1px 1px at 92% 29%, rgba(218, 228, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 96% 74%, rgba(218, 228, 255, 0.78) 50%, transparent 100%),
+    radial-gradient(1px 1px at 3% 96%, rgba(218, 228, 255, 0.65) 50%, transparent 100%);
+  animation: balanced-stars 8s ease-in-out infinite alternate;
+}
+
+[data-perf-tier='balanced'] .hud-frame {
+  background-color: color-mix(in srgb, var(--krynara-panel) 84%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.2);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+[data-perf-tier='balanced'] .hud-frame:hover,
+[data-perf-tier='balanced'] .hud-frame:focus-within {
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.26);
+}
+
+[data-theme='moonlight'][data-perf-tier='balanced'] .krynara-nav a:is(:hover, :focus-visible) {
+  --moonlight-control-glow-color: rgba(190, 211, 255, 0.32);
+  box-shadow: 0 0 8px rgba(190, 211, 255, 0.2), 0 0 16px rgba(190, 211, 255, 0.1);
+}
+
+[data-theme='moonlight'][data-perf-tier='balanced'] .krynara-nav a:is(:hover, :focus-visible)::before,
+[data-theme='moonlight'][data-perf-tier='balanced'] .krynara-nav a:is(:hover, :focus-visible)::after {
+  --moonlight-orbit-color: rgba(190, 211, 255, 0.62);
+  opacity: 0.48;
+  animation-duration: 8s;
+}
+
+[data-perf-tier='ultra'] .krynara-app {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-perf-tier='ultra'] .krynara-sidebar,
+[data-perf-tier='ultra'] .krynara-main {
+  z-index: 1;
+}
+
+[data-perf-tier='ultra'] .performance-sky-canvas {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+[data-perf-tier='ultra'] .hud-frame {
+  border-color: rgba(157, 184, 255, 0.34);
+  background-color: color-mix(in srgb, var(--krynara-panel) 70%, transparent);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.4), 0 3px 10px rgba(69, 89, 170, 0.14), inset 0 1px 0 rgba(222, 231, 255, 0.16);
+  transition: border-color 220ms ease, box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-perf-tier='ultra'] .hud-frame:hover,
+[data-perf-tier='ultra'] .hud-frame:focus-within {
+  border-color: rgba(194, 210, 255, 0.82);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), 0 0 26px rgba(119, 145, 255, 0.18), inset 0 0 0 1px rgba(219, 229, 255, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transform: translateY(-2px);
+}
+
+[data-perf-tier='ultra'] .krynara-page {
+  animation: ultra-window-enter 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-perf-tier='ultra'] .krynara-nav a {
+  transition: color 180ms ease, background-color 180ms ease, box-shadow 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='moonlight'][data-perf-tier='ultra'] .krynara-nav a {
+  --ultra-sidebar-silver-glow: rgba(220, 220, 220, 0);
+  --ultra-sidebar-gold-glow: rgba(255, 241, 193, 0);
+  box-shadow:
+    0 0 14px var(--ultra-sidebar-silver-glow),
+    0 0 24px var(--ultra-sidebar-silver-glow),
+    0 0 34px var(--ultra-sidebar-gold-glow),
+    0 0 52px color-mix(in srgb, var(--ultra-sidebar-gold-glow) 55%, transparent);
+  transition:
+    color 2.2s ease,
+    background-color 180ms ease,
+    box-shadow 2.2s ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    --ultra-sidebar-silver-glow 2.2s ease,
+    --ultra-sidebar-gold-glow 2.2s ease;
+}
+
+[data-perf-tier='ultra'] .krynara-nav a:hover .krynara-nav-icon,
+[data-perf-tier='ultra'] .krynara-nav a:focus-visible .krynara-nav-icon {
+  transform: scale(1.16);
+}
+
+[data-theme='moonlight'][data-perf-tier='ultra'] .krynara-nav a:is(:hover, :focus-visible) {
+  --ultra-sidebar-silver-glow: rgba(220, 220, 220, 0.68);
+  --ultra-sidebar-gold-glow: rgba(255, 241, 193, 0.88);
+  transition:
+    color 2.2s ease,
+    background-color 180ms ease,
+    box-shadow 2.2s ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    --ultra-sidebar-silver-glow 550ms ease,
+    --ultra-sidebar-gold-glow 1.65s ease 550ms;
+}
+
+[data-theme='moonlight'][data-perf-tier='ultra'] .krynara-nav a:is(:hover, :focus-visible)::before,
+[data-theme='moonlight'][data-perf-tier='ultra'] .krynara-nav a:is(:hover, :focus-visible)::after {
+  --moonlight-orbit-color: rgba(255, 241, 193, 0.92);
+  opacity: 0.92;
+  animation-duration: 4s;
+}
+
+.krynara-nav-icon {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), text-shadow 220ms ease;
+}
+
+@property --ultra-sidebar-silver-glow {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgba(220, 220, 220, 0);
+}
+
+@property --ultra-sidebar-gold-glow {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgba(255, 241, 193, 0);
+}
+
+@keyframes balanced-stars {
+  from { opacity: 0.28; }
+  to { opacity: 0.52; }
+}
+
+@keyframes ultra-window-enter {
+  from { opacity: 0; transform: translateY(9px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='moonlight'][data-perf-tier='balanced'] .krynara-app::before,
+  [data-perf-tier='ultra'] .krynara-page {
+    animation: none;
+  }
+
+  [data-theme='moonlight'][data-perf-tier='ultra'] .krynara-nav a:is(:hover, :focus-visible) {
+    --ultra-sidebar-silver-glow: rgba(220, 220, 220, 0.68);
+    --ultra-sidebar-gold-glow: rgba(255, 241, 193, 0.88);
+    transition-duration: 0.01ms;
+  }
+}
+
+.performance-tier-control {
+  display: grid;
+  gap: 8px;
+  max-width: 360px;
+  color: var(--krynara-muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.performance-tier-control select {
+  width: 100%;
+  border: 1px solid var(--krynara-border);
+  background: var(--krynara-bg);
+  color: var(--krynara-text);
+  padding: 10px 12px;
+  font: inherit;
+}

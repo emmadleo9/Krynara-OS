@@ -1,0 +1,447 @@
+@property --moonlight-orbit-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --moonlight-orbit-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgba(220, 220, 220, 0.88);
+}
+
+@property --moonlight-control-glow-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: rgba(220, 220, 220, 0);
+}
+
+[data-theme='moonlight'] {
+  color-scheme: dark;
+  --krynara-bg: #000;
+  --krynara-panel: rgba(5, 7, 13, 0.97);
+  --krynara-cyan: #dce8ff;
+  --krynara-cyan-dim: rgba(190, 211, 255, 0.16);
+  --krynara-border: rgba(190, 211, 255, 0.3);
+  --krynara-text: #e8efff;
+  --krynara-muted: #b1bfdc;
+  --krynara-green: #a6e8d0;
+  --krynara-amber: #efdda9;
+  --krynara-red: #f2b1bd;
+  --krynara-glow: 0 0 15px rgba(190, 211, 255, 0.82), 0 0 30px rgba(190, 211, 255, 0.22);
+  --moonlight-glow-silver: rgba(220, 220, 220, 0.88);
+  --moonlight-glow-ivory: rgba(255, 241, 193, 0.88);
+}
+
+[data-theme='moonlight'] body {
+  background: var(--krynara-bg);
+  color: var(--krynara-text);
+}
+
+[data-theme='moonlight'] .krynara-app {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(225, 235, 255, 0.78) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 27% 72%, rgba(190, 211, 255, 0.64) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 38% 31%, rgba(225, 235, 255, 0.72) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 53% 12%, rgba(190, 211, 255, 0.62) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 67% 46%, rgba(225, 235, 255, 0.7) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 83% 27%, rgba(190, 211, 255, 0.78) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 92% 68%, rgba(225, 235, 255, 0.64) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 8% 84%, rgba(190, 211, 255, 0.58) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 46% 88%, rgba(225, 235, 255, 0.66) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 74% 91%, rgba(190, 211, 255, 0.58) 0 1px, transparent 1.8px),
+    radial-gradient(ellipse at 84% 8%, rgba(166, 190, 239, 0.07), transparent 26%),
+    radial-gradient(ellipse at 18% 82%, rgba(72, 92, 139, 0.035), transparent 36%),
+    var(--krynara-bg);
+  color: var(--krynara-text);
+}
+
+[data-theme='moonlight'] .krynara-app :where(*) {
+  text-shadow: 0 0 5px rgba(190, 211, 255, 0.42), 0 0 14px rgba(190, 211, 255, 0.2);
+}
+
+[data-theme='moonlight'] .krynara-heading,
+[data-theme='moonlight'] .hud-title,
+[data-theme='moonlight'] .hud-value {
+  text-shadow: 0 0 7px rgba(210, 224, 255, 0.78), 0 0 18px rgba(190, 211, 255, 0.52), 0 0 34px rgba(190, 211, 255, 0.28);
+}
+
+[data-theme='moonlight'] .krynara-sidebar {
+  background: rgba(1, 2, 5, 0.99);
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.28);
+}
+
+[data-theme='moonlight'] .hud-frame {
+  border-color: var(--krynara-border);
+  background: rgba(7, 9, 17, 0.88);
+  box-shadow: inset 0 0 22px rgba(169, 191, 232, 0.035), 0 6px 22px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+[data-theme='moonlight'] .hud-frame > .hud-hover-glow {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: inherit;
+  pointer-events: none;
+  --moonlight-control-glow-color: rgba(255, 241, 193, 0);
+  box-shadow:
+    0 0 18px var(--moonlight-control-glow-color),
+    0 0 34px color-mix(in srgb, var(--moonlight-control-glow-color) 45%, transparent),
+    0 0 52px color-mix(in srgb, var(--moonlight-control-glow-color) 20%, transparent);
+  transition: --moonlight-control-glow-color 2.2s ease;
+}
+
+[data-theme='moonlight'] .krynara-nav a:hover,
+[data-theme='moonlight'] .krynara-nav a.active {
+  background: rgba(190, 211, 255, 0.1);
+}
+
+[data-theme='moonlight'] .device-tab,
+[data-theme='moonlight'] .social-tab,
+[data-theme='moonlight'] .hud-button,
+[data-theme='moonlight'] [role='tab'] {
+  box-shadow: none;
+}
+
+[data-theme='moonlight'] button:not(:disabled),
+[data-theme='moonlight'] [role='button'],
+[data-theme='moonlight'] [role='option'],
+[data-theme='moonlight'] [role='tab'],
+[data-theme='moonlight'] .hud-link,
+[data-theme='moonlight'] .krynara-nav a,
+[data-theme='moonlight'] .hud-frame {
+  transition: color 180ms ease, box-shadow 2.2s ease, text-shadow 180ms ease;
+}
+
+[data-theme='moonlight'] button:not(:disabled),
+[data-theme='moonlight'] [role='button'],
+[data-theme='moonlight'] [role='option'],
+[data-theme='moonlight'] [role='tab'],
+[data-theme='moonlight'] [aria-pressed],
+[data-theme='moonlight'] [aria-selected],
+[data-theme='moonlight'] .device-tab,
+[data-theme='moonlight'] .social-tab,
+[data-theme='moonlight'] .hud-link,
+[data-theme='moonlight'] .krynara-nav a {
+  --moonlight-control-glow-color: rgba(255, 241, 193, 0);
+  box-shadow:
+    0 0 18px var(--moonlight-control-glow-color),
+    0 0 34px color-mix(in srgb, var(--moonlight-control-glow-color) 45%, transparent),
+    0 0 52px color-mix(in srgb, var(--moonlight-control-glow-color) 20%, transparent);
+  transition:
+    color 180ms ease,
+    box-shadow 2.2s ease,
+    text-shadow 180ms ease,
+    --moonlight-control-glow-color 2.2s ease;
+}
+
+[data-theme='moonlight'] button:not(:disabled),
+[data-theme='moonlight'] [role='button'],
+[data-theme='moonlight'] [role='option'],
+[data-theme='moonlight'] [role='tab'],
+[data-theme='moonlight'] [aria-pressed],
+[data-theme='moonlight'] [aria-selected],
+[data-theme='moonlight'] .device-tab,
+[data-theme='moonlight'] .social-tab,
+[data-theme='moonlight'] .hud-link,
+[data-theme='moonlight'] .krynara-nav a {
+  position: relative;
+}
+
+[data-theme='moonlight'] button:not(:disabled)::before,
+[data-theme='moonlight'] [role='button']::before,
+[data-theme='moonlight'] [role='option']::before,
+[data-theme='moonlight'] [role='tab']::before,
+[data-theme='moonlight'] [aria-pressed]::before,
+[data-theme='moonlight'] [aria-selected]::before,
+[data-theme='moonlight'] .device-tab::before,
+[data-theme='moonlight'] .social-tab::before,
+[data-theme='moonlight'] .hud-link::before,
+[data-theme='moonlight'] .krynara-nav a::before,
+[data-theme='moonlight'] button:not(:disabled)::after,
+[data-theme='moonlight'] [role='button']::after,
+[data-theme='moonlight'] [role='option']::after,
+[data-theme='moonlight'] [role='tab']::after,
+[data-theme='moonlight'] [aria-pressed]::after,
+[data-theme='moonlight'] [aria-selected]::after,
+[data-theme='moonlight'] .device-tab::after,
+[data-theme='moonlight'] .social-tab::after,
+[data-theme='moonlight'] .hud-link::after,
+[data-theme='moonlight'] .krynara-nav a::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: -3px;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  filter: blur(1px);
+  --moonlight-orbit-color: rgba(220, 220, 220, 0.88);
+  transition: opacity 2.2s ease, --moonlight-orbit-color 2.2s ease;
+}
+
+[data-theme='moonlight'] button:not(:disabled)::before,
+[data-theme='moonlight'] [role='button']::before,
+[data-theme='moonlight'] [role='option']::before,
+[data-theme='moonlight'] [role='tab']::before,
+[data-theme='moonlight'] [aria-pressed]::before,
+[data-theme='moonlight'] [aria-selected]::before,
+[data-theme='moonlight'] .device-tab::before,
+[data-theme='moonlight'] .social-tab::before,
+[data-theme='moonlight'] .hud-link::before,
+[data-theme='moonlight'] .krynara-nav a::before {
+  inset: -4px;
+  padding: 3px;
+  background: conic-gradient(
+    from var(--moonlight-orbit-angle),
+    transparent 0deg 340deg,
+    color-mix(in srgb, var(--moonlight-orbit-color) 35%, transparent) 350deg,
+    var(--moonlight-orbit-color) 360deg
+  );
+}
+
+[data-theme='moonlight'] button:not(:disabled)::after,
+[data-theme='moonlight'] [role='button']::after,
+[data-theme='moonlight'] [role='option']::after,
+[data-theme='moonlight'] [role='tab']::after,
+[data-theme='moonlight'] [aria-pressed]::after,
+[data-theme='moonlight'] [aria-selected]::after,
+[data-theme='moonlight'] .device-tab::after,
+[data-theme='moonlight'] .social-tab::after,
+[data-theme='moonlight'] .hud-link::after,
+[data-theme='moonlight'] .krynara-nav a::after {
+  inset: -2px;
+  padding: 2px;
+  background: conic-gradient(
+    from calc(var(--moonlight-orbit-angle) + 180deg),
+    transparent 0deg 340deg,
+    color-mix(in srgb, var(--moonlight-orbit-color) 35%, transparent) 350deg,
+    var(--moonlight-orbit-color) 360deg
+  );
+}
+
+[data-theme='moonlight'] button:not(:disabled):hover::before,
+[data-theme='moonlight'] button:focus-visible::before,
+[data-theme='moonlight'] [role='button']:hover::before,
+[data-theme='moonlight'] [role='button']:focus-visible::before,
+[data-theme='moonlight'] [role='option']:hover::before,
+[data-theme='moonlight'] [role='option']:focus-visible::before,
+[data-theme='moonlight'] [role='tab']:hover::before,
+[data-theme='moonlight'] [role='tab']:focus-visible::before,
+[data-theme='moonlight'] [aria-pressed]:hover::before,
+[data-theme='moonlight'] [aria-pressed]:focus-visible::before,
+[data-theme='moonlight'] [aria-selected]:hover::before,
+[data-theme='moonlight'] [aria-selected]:focus-visible::before,
+[data-theme='moonlight'] .device-tab:hover::before,
+[data-theme='moonlight'] .device-tab:focus-visible::before,
+[data-theme='moonlight'] .social-tab:hover::before,
+[data-theme='moonlight'] .social-tab:focus-visible::before,
+[data-theme='moonlight'] .hud-link:hover::before,
+[data-theme='moonlight'] .hud-link:focus-visible::before,
+[data-theme='moonlight'] .krynara-nav a:hover::before,
+[data-theme='moonlight'] .krynara-nav a:focus-visible::before,
+[data-theme='moonlight'] button:not(:disabled):hover::after,
+[data-theme='moonlight'] button:focus-visible::after,
+[data-theme='moonlight'] [role='button']:hover::after,
+[data-theme='moonlight'] [role='button']:focus-visible::after,
+[data-theme='moonlight'] [role='option']:hover::after,
+[data-theme='moonlight'] [role='option']:focus-visible::after,
+[data-theme='moonlight'] [role='tab']:hover::after,
+[data-theme='moonlight'] [role='tab']:focus-visible::after,
+[data-theme='moonlight'] [aria-pressed]:hover::after,
+[data-theme='moonlight'] [aria-pressed]:focus-visible::after,
+[data-theme='moonlight'] [aria-selected]:hover::after,
+[data-theme='moonlight'] [aria-selected]:focus-visible::after,
+[data-theme='moonlight'] .device-tab:hover::after,
+[data-theme='moonlight'] .device-tab:focus-visible::after,
+[data-theme='moonlight'] .social-tab:hover::after,
+[data-theme='moonlight'] .social-tab:focus-visible::after,
+[data-theme='moonlight'] .hud-link:hover::after,
+[data-theme='moonlight'] .hud-link:focus-visible::after,
+[data-theme='moonlight'] .krynara-nav a:hover::after,
+[data-theme='moonlight'] .krynara-nav a:focus-visible::after {
+  opacity: 0.8;
+  --moonlight-orbit-color: rgba(255, 241, 193, 0.88);
+  animation: moonlight-glow-orbit 5s linear infinite;
+}
+
+@keyframes moonlight-glow-orbit {
+  to {
+    --moonlight-orbit-angle: 360deg;
+  }
+}
+
+[data-theme='moonlight'] button:not(:disabled):hover,
+[data-theme='moonlight'] button:focus-visible,
+[data-theme='moonlight'] [role='button']:hover,
+[data-theme='moonlight'] [role='button']:focus-visible,
+[data-theme='moonlight'] [role='option']:hover,
+[data-theme='moonlight'] [role='option']:focus-visible,
+[data-theme='moonlight'] [role='tab']:hover,
+[data-theme='moonlight'] [role='tab']:focus-visible,
+[data-theme='moonlight'] [aria-pressed]:hover,
+[data-theme='moonlight'] [aria-pressed]:focus-visible,
+[data-theme='moonlight'] [aria-selected]:hover,
+[data-theme='moonlight'] [aria-selected]:focus-visible,
+[data-theme='moonlight'] .device-tab:hover,
+[data-theme='moonlight'] .device-tab:focus-visible,
+[data-theme='moonlight'] .social-tab:hover,
+[data-theme='moonlight'] .social-tab:focus-visible,
+[data-theme='moonlight'] .hud-link:hover,
+[data-theme='moonlight'] .hud-link:focus-visible,
+[data-theme='moonlight'] .krynara-nav a:hover,
+[data-theme='moonlight'] .krynara-nav a:focus-visible {
+  --moonlight-control-glow-color: var(--moonlight-glow-ivory);
+  color: #f3f6ff;
+  text-shadow: 0 0 8px rgba(190, 211, 255, 0.72);
+}
+
+[data-theme='moonlight'] .hud-frame:hover > .hud-hover-glow,
+[data-theme='moonlight'] .hud-frame:focus-within > .hud-hover-glow {
+  --moonlight-control-glow-color: var(--moonlight-glow-ivory);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme='moonlight'] button:not(:disabled):hover,
+  [data-theme='moonlight'] button:focus-visible,
+  [data-theme='moonlight'] [role='button']:hover,
+  [data-theme='moonlight'] [role='button']:focus-visible,
+  [data-theme='moonlight'] [role='option']:hover,
+  [data-theme='moonlight'] [role='option']:focus-visible,
+  [data-theme='moonlight'] [role='tab']:hover,
+  [data-theme='moonlight'] [role='tab']:focus-visible,
+  [data-theme='moonlight'] [aria-pressed]:hover,
+  [data-theme='moonlight'] [aria-pressed]:focus-visible,
+  [data-theme='moonlight'] [aria-selected]:hover,
+  [data-theme='moonlight'] [aria-selected]:focus-visible,
+  [data-theme='moonlight'] .device-tab:hover,
+  [data-theme='moonlight'] .device-tab:focus-visible,
+  [data-theme='moonlight'] .social-tab:hover,
+  [data-theme='moonlight'] .social-tab:focus-visible,
+  [data-theme='moonlight'] .hud-link:hover,
+  [data-theme='moonlight'] .hud-link:focus-visible,
+  [data-theme='moonlight'] .krynara-nav a:hover,
+  [data-theme='moonlight'] .krynara-nav a:focus-visible {
+    --moonlight-control-glow-color: var(--moonlight-glow-ivory);
+  }
+
+  [data-theme='moonlight'] .hud-frame:hover > .hud-hover-glow,
+  [data-theme='moonlight'] .hud-frame:focus-within > .hud-hover-glow {
+    --moonlight-control-glow-color: var(--moonlight-glow-ivory);
+  }
+
+  [data-theme='moonlight'] :is(
+    button:not(:disabled),
+    [role='button'],
+    [role='option'],
+    [role='tab'],
+    [aria-pressed],
+    [aria-selected],
+    .device-tab,
+    .social-tab,
+    .hud-link,
+    .krynara-nav a
+  ):is(:hover, :focus-visible)::before,
+  [data-theme='moonlight'] :is(
+    button:not(:disabled),
+    [role='button'],
+    [role='option'],
+    [role='tab'],
+    [aria-pressed],
+    [aria-selected],
+    .device-tab,
+    .social-tab,
+    .hud-link,
+    .krynara-nav a
+  ):is(:hover, :focus-visible)::after {
+    animation: none;
+  }
+}
+
+[data-theme='moonlight'] .map-stat,
+[data-theme='moonlight'] .settings-key,
+[data-theme='moonlight'] .studio-workspace > .hud-frame,
+[data-theme='moonlight'] .studio-options,
+[data-theme='moonlight'] .studio-provider-panel,
+[data-theme='moonlight'] .studio-gallery-panel,
+[data-theme='moonlight'] .studio-console-panel {
+  border-color: var(--krynara-border);
+  background-color: rgba(7, 9, 17, 0.88);
+}
+
+[data-theme='moonlight'] .settings-key-row input,
+[data-theme='moonlight'] .weather-search-form input,
+[data-theme='moonlight'] .task-filter,
+[data-theme='moonlight'] .nova-input-row input,
+[data-theme='moonlight'] .studio-provider-form input,
+[data-theme='moonlight'] .studio-key-modal-row input,
+[data-theme='moonlight'] .wa-pairing input {
+  border-color: var(--krynara-border);
+  background: rgba(2, 3, 7, 0.98);
+  color: var(--krynara-text);
+  text-shadow: 0 0 5px rgba(190, 211, 255, 0.42), 0 0 14px rgba(190, 211, 255, 0.2);
+}
+
+[data-theme='moonlight'] .weather-suggestions,
+[data-theme='moonlight'] .feed-search-recs {
+  border-color: var(--krynara-border);
+  background: #070911;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
+}
+
+[data-theme='moonlight'] .weather-suggestion:hover,
+[data-theme='moonlight'] .weather-suggestion:focus-visible,
+[data-theme='moonlight'] .feed-search-recs button:hover {
+  background: rgba(190, 211, 255, 0.12);
+}
+
+[data-theme='moonlight'] .task-table th {
+  background: #090c16;
+}
+
+[data-theme='moonlight'] .task-table-wrap,
+[data-theme='moonlight'] .task-table td,
+[data-theme='moonlight'] .krynara-row {
+  border-color: rgba(169, 191, 232, 0.18);
+}
+
+[data-theme='moonlight'] .nova-panel,
+[data-theme='moonlight'] .studio-key-modal {
+  border-color: var(--krynara-border);
+  background: #070911;
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.36);
+}
+
+[data-theme='moonlight'] .settings-theme-options .hud-button.active {
+  background: rgba(190, 211, 255, 0.18);
+}
+
+.settings-theme-description {
+  margin: 0 0 14px;
+  color: var(--krynara-muted);
+  font-size: 11px;
+}
+
+.settings-theme-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-theme-options .hud-button.active {
+  background: rgba(138, 248, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-theme='moonlight'] .krynara-app,
+  [data-theme='moonlight'] .hud-frame,
+  [data-theme='moonlight'] .krynara-sidebar {
+    transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
+  }
+}
