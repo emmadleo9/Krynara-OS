@@ -203,6 +203,22 @@ function planSteps(root, env = process.env) {
       options: { stdio: 'inherit', cwd: root, env: cleanEnv },
     });
   }
+  // eventemitter3@5 ships exports.import -> index.mjs but the published tarball
+  // omits that file; any ESM consumer (e.g. p-queue) then fails to load. Create it.
+  const eeDir = path.join(root, 'node_modules', 'eventemitter3');
+  const eeMjs = path.join(eeDir, 'index.mjs');
+  if (fs.existsSync(eeDir) && !fs.existsSync(eeMjs)) {
+    steps.push({
+      name: 'eventemitter3 ESM entry (node_modules/eventemitter3/index.mjs)',
+      command: process.execPath,
+      args: [
+        '-e',
+        "const fs=require('fs');const p=process.argv[1];fs.writeFileSync(p,'import EventEmitter from \\'./index.js\\';\nexport { EventEmitter };\nexport default EventEmitter;\n');console.log('wrote',p);",
+        eeMjs,
+      ],
+      options: { stdio: 'inherit', cwd: root, env: cleanEnv },
+    });
+  }
   return steps;
 }
 

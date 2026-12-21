@@ -30,6 +30,8 @@ pub fn sample() -> Value {
 
     let cpu_load = round1(sys.global_cpu_usage() as f64);
 
+    let uptime_seconds = sysinfo::System::uptime() as f64;
+
     let memory_used = sys.used_memory();
     let memory_total = sys.total_memory();
     // JS: Math.round((used / total) * 1000) / 10  ==  round1(ratio * 100)
@@ -70,6 +72,7 @@ pub fn sample() -> Value {
         "diskTotalGb": gib(disk_total),
         "batteryPercent": battery_percent,
         "batteryCharging": battery_charging,
+        "uptimeSeconds": round1(uptime_seconds),
         "timestamp": now_iso8601(),
     })
 }
@@ -130,6 +133,7 @@ mod tests {
             "diskTotalGb",
             "batteryPercent",
             "batteryCharging",
+            "uptimeSeconds",
             "timestamp",
         ] {
             assert!(value.get(field).is_some(), "missing {field}");

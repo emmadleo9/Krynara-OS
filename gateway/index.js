@@ -420,6 +420,7 @@ app.get('/api/system-stats', async (_req, res) => {
             }
           }
           const [load, memory, battery, filesystems] = await Promise.all([si.currentLoad(), si.mem(), si.battery(), si.fsSize()]);
+          const { uptime: uptimeSeconds } = si.time();
           const diskTotal = filesystems.reduce((sum, filesystem) => sum + (filesystem.size || 0), 0);
           const diskUsed = filesystems.reduce((sum, filesystem) => sum + (filesystem.used || 0), 0);
           return {
@@ -432,6 +433,7 @@ app.get('/api/system-stats', async (_req, res) => {
             diskTotalGb: Math.round((diskTotal / 1024 ** 3) * 10) / 10,
             batteryPercent: battery.hasBattery ? battery.percent : null,
             batteryCharging: battery.hasBattery ? battery.isCharging : null,
+            uptimeSeconds: Math.round(uptimeSeconds),
             timestamp: new Date().toISOString(),
           };
         })();
