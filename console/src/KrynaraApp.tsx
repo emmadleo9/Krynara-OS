@@ -11,6 +11,8 @@ import { YouTubeApp } from '@/features/youtube/YouTubeApp';
 import { SettingsView } from '@/features/settings/SettingsView';
 import { KrynaraWhatsApp } from '@/features/social/KrynaraWhatsApp';
 import { SwarmOverlay } from '@/features/swarm/SwarmOverlay';
+import { TaskDistributionPanel } from '@/features/task-distribution/TaskDistributionPanel';
+import { TaskDistributionWorker } from '@/features/task-distribution/TaskDistributionWorker';
 import { initKrynaraStorage } from '@/services/persistentStorage';
 
 // MapLibre is ~519 KB and only three views use it. Splitting them out keeps it
@@ -33,6 +35,7 @@ const links = [
   ['/time', '◷', 'WORLD CLOCK'],
   ['/ai-studio', '✦', 'AI STUDIO'],
   ['/settings', '⚙', 'SETTINGS'],
+  ['/task-distribution', '⇄', 'TASK DISTRIBUTION'],
   ['/diagnostics', '⌘', 'DIAGNOSTICS'],
 ];
 
@@ -59,6 +62,7 @@ function Shell({ children }: { children: ReactNode }) {
     '/time': 'WORLD CLOCK & TIME INTEL',
     '/ai-studio': 'AI STUDIO — NOVA',
     '/settings': 'SETTINGS — MY ACCOUNTS',
+    '/task-distribution': 'TASK DISTRIBUTION // SWARM HOST',
     '/diagnostics': 'SYSTEM DIAGNOSTICS',
   };
 
@@ -186,6 +190,8 @@ export default function KrynaraApp() {
           <Route path="/time" element={<TimeView />} />
           <Route path="/ai-studio" element={<Suspense fallback={<RouteFallback title="AI STUDIO" />}><AiStudio /></Suspense>} />
           <Route path="/settings" element={<SettingsView />} />
+          <Route path="/task-distribution" element={<TaskDistributionPanel />} />
+          <Route path="/task-distribution/worker" element={<TaskDistributionWorker />} />
           <Route path="/diagnostics" element={<DiagnosticsView />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
