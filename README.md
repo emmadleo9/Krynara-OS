@@ -124,6 +124,36 @@ cargo build --release
 
 ---
 
+## 🛠️ First-Time Setup
+
+### 1. Build the Rust native sidecar (one-time)
+
+The Node gateway auto-starts `gateway/native/target/release/krynara-native` on `127.0.0.1:2790` and falls back to JavaScript if it is absent. Build it once:
+
+```bash
+cd gateway/native
+cargo build --release
+```
+
+### 2. Install root tooling
+
+```bash
+npm install
+```
+
+### 3. Run tests and lint
+
+```bash
+npm test        # vitest across gateway specs (native-parity skips if sidecar is down)
+npm run lint    # ESLint across root JS files
+```
+
+### 4. Telegram bridge (port 2787)
+
+The gateway auto-starts the Telegram TDLib bridge on port 2787. If a stale process is holding that port, the gateway now kills it before spawning a fresh bridge — no manual cleanup needed.
+
+---
+
 ## 🚀 Quick Start
 
 ```bash

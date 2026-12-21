@@ -10,7 +10,6 @@ import { NovaAssistant } from '@/features/nova/NovaAssistant';
 import { YouTubeApp } from '@/features/youtube/YouTubeApp';
 import { SettingsView } from '@/features/settings/SettingsView';
 import { KrynaraWhatsApp } from '@/features/social/KrynaraWhatsApp';
-import { SwarmOverlay } from '@/features/swarm/SwarmOverlay';
 import { TaskDistributionPanel } from '@/features/task-distribution/TaskDistributionPanel';
 import { TaskDistributionWorker } from '@/features/task-distribution/TaskDistributionWorker';
 import { initKrynaraStorage } from '@/services/persistentStorage';
@@ -62,7 +61,7 @@ function Shell({ children }: { children: ReactNode }) {
     '/time': 'WORLD CLOCK & TIME INTEL',
     '/ai-studio': 'AI STUDIO — NOVA',
     '/settings': 'SETTINGS — MY ACCOUNTS',
-    '/task-distribution': 'TASK DISTRIBUTION // SWARM HOST',
+    '/task-distribution': 'TASK DISTRIBUTION',
     '/diagnostics': 'SYSTEM DIAGNOSTICS',
   };
 
@@ -148,7 +147,6 @@ function Shell({ children }: { children: ReactNode }) {
         </header>
         <div key={pathname} className="krynara-page">{children}</div>
         <NovaAssistant />
-        <SwarmOverlay />
       </main>
     </div>
   );
