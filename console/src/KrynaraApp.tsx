@@ -7,6 +7,7 @@ import { DiagnosticsView } from '@/features/diagnostics/DiagnosticsView';
 import { SocialHub } from '@/features/social/SocialHub';
 import { TimeView } from '@/features/time/TimeView';
 import { NovaAssistant } from '@/features/nova/NovaAssistant';
+import { YouTubeApp } from '@/features/youtube/YouTubeApp';
 import { SettingsView } from '@/features/settings/SettingsView';
 import { KrynaraWhatsApp } from '@/features/social/KrynaraWhatsApp';
 import { SwarmOverlay } from '@/features/swarm/SwarmOverlay';
@@ -26,6 +27,7 @@ const links = [
   ['/feeds', '▤', 'NEWS & CONFLICT'],
   ['/social', '◌', 'SOCIAL HUB'],
   ['/whatsapp', '💬', 'KRYNARA WHATSAPP'],
+  ['/youtube', '▶', 'YOUTUBE'],
   ['/scopes', '⌁', 'SCOPES & RADARS'],
   ['/devices', '▣', 'MY DEVICES'],
   ['/time', '◷', 'WORLD CLOCK'],
@@ -51,6 +53,7 @@ function Shell({ children }: { children: ReactNode }) {
     '/feeds': 'NEWS & CONFLICT FEED',
     '/social': 'SOCIAL HUB',
     '/whatsapp': 'KRYNARA WHATSAPP',
+    '/youtube': 'YOUTUBE — LIGHT VIDEO // PRIVATE QUEUE',
     '/scopes': 'SCOPES & RADARS',
     '/devices': 'MY DEVICES',
     '/time': 'WORLD CLOCK & TIME INTEL',
@@ -177,6 +180,7 @@ export default function KrynaraApp() {
           <Route path="/feeds" element={<Suspense fallback={<RouteFallback title="NEWS & CONFLICT" />}><NewsConflictView /></Suspense>} />
           <Route path="/social" element={<SocialHub />} />
           <Route path="/whatsapp" element={<KrynaraWhatsApp />} />
+          <Route path="/youtube" element={<YouTubeApp />} />
           <Route path="/scopes" element={<ScopesView />} />
           <Route path="/devices" element={<DevicesView />} />
           <Route path="/time" element={<TimeView />} />
