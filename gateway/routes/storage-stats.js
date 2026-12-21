@@ -3,6 +3,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const si = require('systeminformation');
 
 function getFolderSize(folderPath) {
   let total = 0;
@@ -26,14 +27,24 @@ function formatGB(bytes) {
 }
 
 module.exports.register = function (app) {
-  app.get('/api/storage-stats', (req, res) => {
+  app.get('/api/storage-stats', async (req, res) => {
     try {
       const osFolder = path.resolve('d:/Krynara-OS');
       const dataFolder = path.resolve('d:/Krynara-OS/public-socialhub');
       const osSize = getFolderSize(osFolder);
       const dataSize = getFolderSize(dataFolder);
       const total = osSize + dataSize;
-      const free = Number.MAX_SAFE_INTEGER; // placeholder – real free space would require a system call; we expose used only.
+
+      // Real free disk space via systeminformation (fsSize returns bytes).
+      let freeBytes = 0;
+      try {
+        const fsSize = await si.fsSize();
+        const drive = fsSize.find((f) => osFolder.startsWith(f.fs) || f.fs === osFolder.slice(0, 2));
+        freeBytes = drive ? Number(drive.size - drive.used) : 0;
+      } catch (_) {
+        freeBytes = 0;
+      }
+
       res.json({
         usedBytes: total,
         usedGB: formatGB(total),
@@ -41,7 +52,8 @@ module.exports.register = function (app) {
         osGB: formatGB(osSize),
         dataBytes: dataSize,
         dataGB: formatGB(dataSize),
-        freeBytes: free,
+        freeBytes,
+        freeGB: formatGB(freeBytes),
       });
     } catch (err) {
       console.error('storage-stats error:', err);
