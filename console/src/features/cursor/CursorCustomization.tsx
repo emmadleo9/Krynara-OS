@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { HudFrame } from '@/components/hud';
+import './cursor.css';
 
 type CursorShape = 'arrow' | 'cross' | 'pen' | 'ibeam' | 'ew' | 'ns' | 'dup';
 type CursorTheme = 'cyan' | 'matrix' | 'amber' | 'multi' | 'monochrome';

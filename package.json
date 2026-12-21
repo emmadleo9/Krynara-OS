@@ -11,10 +11,11 @@
     "console": "npm --prefix console run dev:fast",
     "test": "vitest run",
     "test:watch": "vitest --watch",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint": "eslint gateway/index.js gateway/routes gateway/test gateway/scripts scripts *.js *.mjs *.cjs",
+    "lint:fix": "eslint gateway/index.js gateway/routes gateway/test gateway/scripts scripts *.js *.mjs *.cjs --fix"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.10",

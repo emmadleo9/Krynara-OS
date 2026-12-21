@@ -499,3 +499,83 @@ body{overflow-x:hidden}
   --krynara-red:#b91c1c;
   --krynara-glow:0 0 15px rgba(201,162,39,.35),0 0 30px rgba(201,162,39,.15);
 }
+
+/* ===== RESPONSIVE LAYOUT FIXES — no overlap on any screen ===== */
+/* Tablet: narrow sidebar, hide nav labels */
+@media (max-width: 1024px) and (min-width: 761px) {
+  .krynara-app { grid-template-columns: 72px minmax(0, 1fr); transition: grid-template-columns 280ms ease; }
+  .krynara-sidebar { width: auto; min-width: 72px; padding: 16px 8px; }
+  .krynara-nav span { display: none; }
+  .krynara-nav a { justify-content: center; padding: 13px 8px; gap: 0; }
+  .krynara-nav-icon { width: auto; margin-right: 0; }
+  .krynara-brand span { display: none; }
+  .krynara-brand small { display: none; }
+  .krynara-brand { justify-content: center; gap: 4px; }
+  .krynara-brand-logo { margin: 0 auto; }
+  .sidebar-status { display: none; }
+  .krynara-main { padding: 22px 18px; }
+  .krynara-topline { flex-direction: column; align-items: stretch; gap: 14px; }
+  .krynara-clock { text-align: left; }
+  .krynara-header-toggles { justify-content: flex-start; }
+  .krynara-grid-4, .krynara-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .time-city-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .social-workspace { grid-template-columns: minmax(200px, 260px) minmax(0, 1fr); }
+  .social-settings { grid-column: 1 / -1; }
+  .diagnostics-layout { grid-template-columns: 1fr; }
+  .diagnostics-side { grid-template-columns: 1fr 1fr; grid-template-rows: 300px; }
+}
+
+/* Mobile: sidebar hidden behind toggle, full-width main */
+@media (max-width: 760px) {
+  .krynara-app { grid-template-columns: 0 minmax(0, 1fr); }
+  .krynara-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 45; width: min(280px, 85vw); height: 100dvh; padding: 24px 16px; overflow-y: auto; overscroll-behavior: contain; transform: translateX(-105%); transition: transform 250ms ease; border-right: 0; box-shadow: 8px 0 30px rgba(0, 0, 0, 0.4); }
+  .krynara-sidebar.mobile-open { transform: translateX(0); }
+  .krynara-main { grid-column: 2; margin-left: 0; padding: 64px 14px 20px; min-height: 100dvh; }
+  .krynara-main > * { min-width: 0; }
+  .krynara-page { min-width: 0; overflow-x: hidden; }
+  .mobile-nav-toggle { display: grid !important; }
+  .mobile-nav-backdrop { display: block !important; }
+  .krynara-topline { padding-left: 50px; }
+  .krynara-grid-4, .krynara-grid-3 { grid-template-columns: 1fr; }
+  .time-city-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .device-grid { grid-template-columns: 1fr; }
+  .social-workspace { grid-template-columns: 1fr; grid-template-rows: minmax(220px, auto) minmax(340px, 1fr) auto; }
+  .social-chat-list { max-height: 300px; }
+  .diagnostics-layout { grid-template-columns: 1fr; }
+  .diagnostics-side { grid-template-columns: 1fr; grid-template-rows: 300px 340px; }
+  .world-shell { height: calc(100dvh - 190px); min-height: 480px; }
+  .weather-layout { grid-template-columns: 1fr; height: auto; }
+  .studio-chat-panel { grid-template-rows: auto minmax(280px, 55vh) auto auto; }
+  .studio-task-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .krynara-header-toggles { justify-content: flex-start; gap: 6px; }
+  .hud-button, .device-tab { min-height: 44px; font-size: 11px; }
+  input, select, textarea { min-height: 44px; font-size: 16px; }
+}
+
+/* Small mobile: single column everything */
+@media (max-width: 480px) {
+  .krynara-main { padding: 62px 10px 16px; }
+  .time-city-grid { grid-template-columns: 1fr; }
+  .time-city-card { height: auto; min-height: 140px; }
+  .diagnostics-check { grid-template-columns: 14px 72px minmax(0, 1fr) 55px; gap: 6px; }
+  .diagnostics-check time { display: none; }
+  .time-local-content { gap: 14px; flex-direction: column; align-items: flex-start; }
+  .weather-layout { gap: 12px; }
+  .device-grid, .time-city-grid { grid-template-columns: 1fr; }
+  .social-workspace { grid-template-rows: minmax(200px, auto) minmax(300px, 1fr) auto; }
+  .studio-task-row { grid-template-columns: minmax(0, 1fr); }
+  .diagnostics-side { grid-template-rows: minmax(380px, auto) 340px; }
+  .cursor-settings-grid { grid-template-columns: 1fr; }
+  .hud-frame { padding: 16px 12px; }
+}
+
+/* Ensure no fixed-width element causes horizontal overflow */
+.krynara-main, .krynara-page, .hud-frame { min-width: 0; overflow-x: hidden; }
+.hud-frame { overflow-wrap: anywhere; }
+.krynara-app { overflow-x: hidden; }
+body { overflow-x: hidden; }
+
+/* Touch-friendly targets */
+button, .hud-button, .device-tab, .social-tab, a { min-height: 44px; }
+input, select, textarea { min-height: 44px; }
