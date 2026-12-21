@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HudFrame } from '@/components/hud';
+import { CursorCustomization } from '@/features/cursor/CursorCustomization';
 import {
   exportAllKrynaraMemory,
   getKrynaraStorageStatus,
@@ -179,6 +180,8 @@ export function SettingsView() {
   return (
     <div className="settings-stack">
       <DebugPanel />
+
+      <CursorCustomization />
 
       <TelegramSettings />
 
