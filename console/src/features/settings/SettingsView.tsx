@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { HudFrame } from '@/components/hud';
-import { SwarmSettingsPanel } from '@/features/swarm/SwarmSettingsPanel';
 import {
   exportAllKrynaraMemory,
   getKrynaraStorageStatus,
@@ -180,8 +179,6 @@ export function SettingsView() {
   return (
     <div className="settings-stack">
       <DebugPanel />
-
-      <SwarmSettingsPanel />
 
       <TelegramSettings />
 
