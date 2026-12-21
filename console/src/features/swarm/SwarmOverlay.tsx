@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { restartSwarm, triggerScrollSwarm } from './swarmRebuildCore';
+import { restartSwarm, startSwarm, triggerScrollSwarm } from './swarmRebuildCore';
 import './swarm.css';
 
 declare global {
@@ -83,7 +83,10 @@ export function SwarmOverlay() {
     };
   }, []);
 
-  // Shortcut listener: Alt+Shift+S
+  // Explicitly enable swarm build on mount
+  useEffect(() => {
+    startSwarm();
+  }, []);
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.altKey && e.shiftKey && (e.key === 's' || e.key === 'S')) {
