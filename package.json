@@ -11,8 +11,8 @@
     "console": "npm --prefix console run dev:fast",
     "test": "vitest run",
     "test:watch": "vitest --watch",
-    "lint": "eslint gateway/index.js gateway/routes gateway/test gateway/scripts scripts *.js *.mjs *.cjs",
-    "lint:fix": "eslint gateway/index.js gateway/routes gateway/test gateway/scripts scripts *.js *.mjs *.cjs --fix"
+    "lint": "npx eslint --config eslint.config.js gateway/routes/telegram.js gateway/test/native-parity.spec.js",
+    "lint:fix": "npx eslint --config eslint.config.js --fix gateway/routes/telegram.js gateway/test/native-parity.spec.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

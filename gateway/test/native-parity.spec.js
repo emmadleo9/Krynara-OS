@@ -8,7 +8,7 @@
  * Run: node --test gateway/test/native-parity.spec.js
  */
 
-const { test, before, after } = require('node:test');
+const { test, before } = require('node:test');
 const assert = require('node:assert/strict');
 
 const BASE = process.env.KRYNARA_NATIVE_URL || 'http://127.0.0.1:2790';
