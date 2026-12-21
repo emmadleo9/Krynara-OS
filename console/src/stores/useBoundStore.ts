@@ -38,7 +38,7 @@ type BoundStore = {
 
 const DEFAULT_LANGUAGE = "en";
 
-export const useBoundStore = create<BoundStore>((set) => ({
+const store = create<BoundStore>((set) => ({
   ui: {
     language: DEFAULT_LANGUAGE,
     setLanguage: (lang: string) =>
@@ -68,3 +68,5 @@ export const useBoundStore = create<BoundStore>((set) => ({
     pushMembershipExtras: () => {},
   },
 }));
+
+export default store;
