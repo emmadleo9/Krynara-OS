@@ -6,7 +6,8 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { spawn } = require('node:child_process');
+const { spawn, exec } = require('node:child_process');
+const { promisify } = require('node:util');
 const keysRoute = require('./keys');
 
 const TWEB_BRIDGE = 'http://127.0.0.1:2787';
@@ -30,6 +31,31 @@ async function bridgeHealthy() {
     return false;
   } finally {
     clearTimeout(timer);
+  }
+}
+
+const execAsync = promisify(exec);
+
+/**
+ * Kill whatever process is holding port 2787 so a fresh bridge can bind.
+ * Windows-only (netstat + taskkill); no-op on other platforms.
+ */
+async function freePort2787() {
+  if (process.platform !== 'win32') return;
+  try {
+    const { stdout } = await execAsync('netstat -ano | findstr :2787', { windowsHide: true });
+    const pids = new Set();
+    for (const line of stdout.split(/\r?\n/)) {
+      const parts = line.trim().split(/\s+/);
+      const pid = parts[parts.length - 1];
+      if (pid && pid !== '0' && !pids.has(pid)) {
+        pids.add(pid);
+        await execAsync(`taskkill /PID ${pid} /F`, { windowsHide: true });
+        console.log(`[telegram] killed stale process ${pid} holding port 2787.`);
+      }
+    }
+  } catch {
+    /* no process on the port, or netstat/taskkill unavailable — proceed */
   }
 }
 
@@ -78,6 +104,8 @@ function ensureBridge() {
         console.warn('[telegram] bridge script not found at', TWEB_DIR);
         return;
       }
+      // Clear any stale/orphan process holding port 2787 before we bind.
+      await freePort2787();
       const child = spawn(process.execPath, ['server.js'], {
         cwd: TWEB_DIR,
         windowsHide: true,
