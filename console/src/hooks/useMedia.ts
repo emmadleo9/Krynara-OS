@@ -37,6 +37,7 @@ export function useMedia(message: MessageRow) {
     type: "download",
     status: "pending",
     handledOnce: false,
+    blob: new Blob(),
   };
   const setLoad = useBoundStore((store) => store.chat.setMediaLoad);
   const [cancel, setCancel] = useState(false);
