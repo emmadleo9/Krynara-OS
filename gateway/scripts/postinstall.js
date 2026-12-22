@@ -219,6 +219,18 @@ function planSteps(root, env = process.env) {
       options: { stdio: 'inherit', cwd: root, env: cleanEnv },
     });
   }
+  // bs-logger@0.2.6's published tarball omits several dist/* modules (only their .d.ts
+  // ship), which breaks ts-jest at load time (MODULE_NOT_FOUND on ./logger). Re-create
+  // the missing CommonJS modules so ts-jest can bootstrap.
+  const bsLoggerPatch = path.join(root, 'scripts', 'patch-bs-logger.js');
+  if (fs.existsSync(bsLoggerPatch)) {
+    steps.push({
+      name: 'bs-logger missing dist modules (scripts/patch-bs-logger.js)',
+      command: process.execPath,
+      args: [bsLoggerPatch],
+      options: { stdio: 'inherit', cwd: root, env: cleanEnv },
+    });
+  }
   return steps;
 }
 
