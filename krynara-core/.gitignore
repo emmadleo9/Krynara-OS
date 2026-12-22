@@ -1,0 +1,17 @@
+# Build output (never committed)
+build/
+output/
+target/
+*.img
+*.iso
+
+# Toolchain/cache
+.cache/
+dl/
+
+# VM images
+*.qcow2
+*.vmdk
+
+# Logs
+*.log
