@@ -3,19 +3,32 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { promisify } = require('node:util');
 const si = require('systeminformation');
 
-function getFolderSize(folderPath) {
+const readdir = promisify(fs.readdir);
+const stat = promisify(fs.stat);
+
+// Directories that are build/dependency output and should never be scanned for "used storage".
+const SKIP_DIRS = new Set(['node_modules', '.git', 'target', 'build', 'dist', '.next', 'out', '.turbo']);
+
+async function getFolderSize(folderPath, skipNames = new Set()) {
   let total = 0;
-  const entries = fs.readdirSync(folderPath, { withFileTypes: true });
+  let entries;
+  try {
+    entries = await readdir(folderPath, { withFileTypes: true });
+  } catch (_) {
+    return 0;
+  }
   for (const entry of entries) {
+    if (SKIP_DIRS.has(entry.name) || skipNames.has(entry.name)) continue;
     const full = path.join(folderPath, entry.name);
     if (entry.isDirectory()) {
-      total += getFolderSize(full);
+      total += await getFolderSize(full, skipNames);
     } else if (entry.isFile()) {
       try {
-        const stats = fs.statSync(full);
-        total += stats.size;
+        const st = await stat(full);
+        total += st.size;
       } catch (_) {}
     }
   }
@@ -31,8 +44,13 @@ module.exports.register = function (app) {
     try {
       const osFolder = path.resolve('d:/Krynara-OS');
       const dataFolder = path.resolve('d:/Krynara-OS/public-socialhub');
-      const osSize = getFolderSize(osFolder);
-      const dataSize = getFolderSize(dataFolder);
+      const dataSkip = new Set([path.basename(dataFolder)]);
+
+      // osSize excludes the data subfolder so usedBytes isn't double-counted.
+      const [osSize, dataSize] = await Promise.all([
+        getFolderSize(osFolder, dataSkip),
+        getFolderSize(dataFolder),
+      ]);
       const total = osSize + dataSize;
 
       // Real free disk space via systeminformation (fsSize returns bytes).
