@@ -19,9 +19,22 @@ Command: `qemu-system-x86_64 -m 2G -accel tcg -machine q35 \
   -drive file=krynara-grub-test.img,format=raw,media=cdrom`
 
 Result: **PASS**. OVMF reached the graphical GRUB menu under UEFI.
-A 640x480 screen capture (`screen.ppm`, non-blank) confirms the menu rendered.
-Note: OVMF defaults to video output, so guest serial capture is empty headless;
-the menu text is identical to the BIOS test below (same grub.cfg).
+OCR of the UEFI screendump (`screen.ppm`, 800x600, Tesseract) reads:
+
+  GNU GRUB version 2.14
+  Krynara-OS (Normal)
+  Krynara-OS (Recovery)
+  Krynara-OS (Verbose / Debug)
+  Use the ^ and v keys to select which entry is highlighted.
+  Press enter to boot the selected OS, `e' to edit the commands...
+
+This is the EXACT committed grub.cfg (gfxterm version from origin/main) running
+under UEFI/OVMF — all 3 entries visible and readable. OCR misreads "Krynara-OS"
+as "Krynara-08"/"wekrynara-O8" (digit/letter confusion) but the entry labels
+are unambiguous.
+
+Log/evidence: `D:\krynara-build\logs\screen.ppm` (screendump),
+`D:\krynara-build\logs\screen-ocr.txt` (OCR output).
 
 Log: `D:\krynara-build\logs\qemu-uefi.log`
 
