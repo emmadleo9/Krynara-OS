@@ -1,0 +1,44 @@
+# Krynara OS build artifacts
+*.iso
+*.img
+*.dd
+*.img.xz
+*.cpio
+*.cpio.gz
+
+# Kernel build output
+*.bzImage
+*.vmlinux
+*.vmlinux.bin
+*.gz
+System.map
+kallsyms
+*.o
+*.a
+*.mod
+*.cmd
+.*.cmd
+
+# Buildroot output
+output/
+.buildroot/
+
+# Disk images and VM artifacts
+*.qcow2
+*.vmdk
+*.vdi
+
+# Large binaries (>50MB)
+*.fd
+*.bin
+
+# OS-specific
+*.log
+*.ppm
+
+# IDE / OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
