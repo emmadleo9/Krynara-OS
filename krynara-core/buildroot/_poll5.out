@@ -1,0 +1,32 @@
+=== tail 15 ===
+  ZOFFSET arch/x86/boot/zoffset.h
+  AS      arch/x86/boot/header.o
+  CC      arch/x86/boot/version.o
+  LD      arch/x86/boot/setup.elf
+  OBJCOPY arch/x86/boot/setup.bin
+  OBJCOPY arch/x86/boot/vmlinux.bin
+  BUILD   arch/x86/boot/bzImage
+Kernel: arch/x86/boot/bzImage is ready  (#4)
+make[1]: Leaving directory '/root/buildroot-2024.02.9/output/build/linux-6.6.100'
+# Copy the kernel image(s) to its(their) final destination
+/usr/bin/install -m 0644 -D /root/buildroot-2024.02.9/output/build/linux-6.6.100/arch/x86/boot/bzImage /root/buildroot-2024.02.9/output/images/bzImage
+# If there is a .ub file copy it to the final destination
+test ! -f /root/buildroot-2024.02.9/output/build/linux-6.6.100/arch/x86/boot/bzImage.ub || cp /root/buildroot-2024.02.9/output/build/linux-6.6.100/arch/x86/boot/bzImage.ub /root/buildroot-2024.02.9/output/images
+[7m>>>   Executing post-image script board/qemu/post-image.sh[27m
+BUILD_EXIT=0
+=== exit line ===
+BUILD_EXIT=0
+=== images ===
+total 53080
+drwxr-xr-x 2 root root     4096 Jan  2 03:59 .
+drwxr-xr-x 6 root root     4096 Dec 26 21:32 ..
+-rw-r--r-- 1 root root 15647744 Jan  2 03:59 bzImage
+-rw-r--r-- 1 root root 14342144 Jan  2 03:56 rootfs.cpio
+-rw-r--r-- 1 root root  5782354 Jan  2 03:56 rootfs.cpio.gz
+-rw-r--r-- 1 root root 67108864 Jan  2 03:56 rootfs.ext2
+lrwxrwxrwx 1 root root       11 Jan  2 03:56 rootfs.ext4 -> rootfs.ext2
+-rwxr-xr-x 1 root root      748 Jan  2 03:59 start-qemu.sh
+=== emmad ===
+ls: cannot access '/root/buildroot-2024.02.9/output/target/home/emmad': No such file or directory
+=== passwd emmad ===
+===DONE===
