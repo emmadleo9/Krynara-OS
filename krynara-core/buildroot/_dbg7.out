@@ -1,0 +1,13 @@
+=== grep ext4 in buildroot Makefile + support ===
+=== config.in full grep ROOTFS_ (top-level config) ===
+/root/buildroot-2024.02.9/fs/oci/Config.in:1:config BR2_TARGET_ROOTFS_OCI
+/root/buildroot-2024.02.9/fs/oci/Config.in:25:config BR2_TARGET_ROOTFS_OCI_AUTHOR
+/root/buildroot-2024.02.9/fs/oci/Config.in:32:config BR2_TARGET_ROOTFS_OCI_TAG
+/root/buildroot-2024.02.9/fs/oci/Config.in:39:config BR2_TARGET_ROOTFS_OCI_ENTRYPOINT
+/root/buildroot-2024.02.9/fs/oci/Config.in:53:config BR2_TARGET_ROOTFS_OCI_CMD
+/root/buildroot-2024.02.9/fs/oci/Config.in:66:config BR2_TARGET_ROOTFS_OCI_WORKDIR
+/root/buildroot-2024.02.9/fs/oci/Config.in:72:config BR2_TARGET_ROOTFS_OCI_UID
+/root/buildroot-2024.02.9/fs/oci/Config.in:78:config BR2_TARGET_ROOTFS_OCI_ENV_VARS
+/root/buildroot-2024.02.9/fs/oci/Config.in:84:config BR2_TARGET_ROOTFS_OCI_PORTS
+/root/buildroot-2024.02.9/fs/oci/Config.in:93:config BR2_TARGET_ROOTFS_OCI_LABELS
+===DONE===
