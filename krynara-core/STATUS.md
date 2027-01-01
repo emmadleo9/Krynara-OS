@@ -23,8 +23,17 @@ Status: Built + QEMU boot-tested, waiting for userspace/rootfs step.
 - QEMU UEFI: GRUB menu loads (proven earlier); same vmlinuz loads via identical path.
 - Demo (`/console`, `/gateway`, `/core`, package.json): untouched, localhost:5173.
 
+## RootFS body design (added before Step 3 build)
+See `docs/ROOTFS-BODY.md`. Architecture: GRUB=door opener, Kernel=brain+nerves,
+RootFS=body, Init=heart PID1, Login+Shell=mouth, Desktop/Apps=clothes+tools (later).
+Documents: Buildroot factory, rootfs layout, initramfs as starter motor, BusyBox
+single-binary 300 tools, BusyBox init + /etc/inittab (no systemd), /etc control room,
+/etc/fstab disk map, hostname krynara, root UID0 vs normal UID1000, passwd/shadow
+sha512crypt hash logic, getty->login->shell flow, ash vs bash, core + filesystem
+tools, doas over sudo, dmesg+syslog, full boot chain. No desktop/Wayland yet.
+
 ## Buildroot (Step 3)
-Status: Complete — hybrid BIOS+UEFI ISO built + BIOS boot + selftest verified.
+Status: Design saved (ROOTFS-BODY.md); build in progress.
 
 - Source: Buildroot 2024.02.9, separate initrd (rootfs.cpio), NOT embedded initramfs, NOT ext4 rootfs.
 - Outputs: `D:\krynara-build\buildroot\output\images/bzImage` (15,647,744 B), `rootfs.cpio` (14,341,120 B).
