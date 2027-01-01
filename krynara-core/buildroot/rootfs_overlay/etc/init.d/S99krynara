@@ -1,0 +1,38 @@
+#!/bin/sh
+# Krynara first-boot / runtime maintenance. Idempotent, safe to rerun.
+exec > /dev/console 2>&1
+
+echo "KRYNARA S99 first-boot check"
+
+# Ensure scratch and log dirs with correct perms
+mkdir -p /var/log /tmp /home/emmad
+chmod 1777 /tmp
+chmod 755 /var/log
+
+# Firewall (iptables/nftables) — drop input by default, allow established
+if command -v iptables >/dev/null 2>&1; then
+    iptables -F 2>/dev/null
+    iptables -P INPUT DROP 2>/dev/null
+    iptables -P FORWARD DROP 2>/dev/null
+    iptables -P OUTPUT ACCEPT 2>/dev/null
+    iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT 2>/dev/null
+    iptables -A INPUT -i lo -j ACCEPT 2>/dev/null
+    echo "KRYNARA firewall: default DROP, allow established/lo"
+elif command -v nft >/dev/null 2>&1; then
+    nft -f - <<EOF 2>/dev/null
+flush ruleset
+table inet krynara {
+  chain input { type filter hook input priority 0; policy drop; }
+}
+EOF
+    echo "KRYNARA nftables firewall: default drop"
+else
+    echo "KRYNARA firewall: no iptables/nft available"
+fi
+
+# Network: DHCP on eth0 if udhcpc present
+if command -v udhcpc >/dev/null 2>&1 && ip link show eth0 >/dev/null 2>&1; then
+    udhcpc -i eth0 -q -n -t 3 2>/dev/null && echo "KRYNARA network: dhcp ok" || echo "KRYNARA network: dhcp skipped"
+fi
+
+echo "KRYNARA S99 done"

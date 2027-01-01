@@ -1,0 +1,7 @@
+# Krynara OS disk map (live/ISO single-root cpio: root is the cpio itself)
+# <device>            <mountpoint>  <type>  <options>               <dump> <pass>
+/dev/vda1             /             ext4    rw,noatime              0      1
+tmpfs                 /tmp          tmpfs   rw,nosuid,nodev,mode=1777  0  0
+devtmpfs              /dev          devtmpfs rw,nosuid                0      0
+proc                  /proc         proc    rw,nosuid,nodev           0      0
+sysfs                 /sys          sysfs   rw,nosuid,nodev           0      0
