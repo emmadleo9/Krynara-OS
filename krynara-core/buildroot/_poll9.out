@@ -1,0 +1,22 @@
+=== exit ===
+BUILD_EXIT=0
+=== tail ===
+Writing inode tables: 0/8   done                            
+Creating journal (4096 blocks): done
+Copying files into the device: done
+Writing superblocks and filesystem accounting information: 0/8   done
+
+ln -sf rootfs.ext2 /root/buildroot-2024.02.9/output/images/rootfs.ext4
+[7m>>>   Executing post-image script board/qemu/post-image.sh[27m
+BUILD_EXIT=0
+=== images ===
+total 50324
+drwxr-xr-x 2 root root     4096 Jan  2 04:18 .
+drwxr-xr-x 6 root root     4096 Dec 26 21:32 ..
+-rw-r--r-- 1 root root 12825600 Jan  2 04:15 bzImage
+-rw-r--r-- 1 root root 14342656 Jan  2 04:18 rootfs.cpio
+-rw-r--r-- 1 root root  5782250 Jan  2 04:18 rootfs.cpio.gz
+-rw-r--r-- 1 root root 67108864 Jan  2 04:18 rootfs.ext2
+lrwxrwxrwx 1 root root       11 Jan  2 04:18 rootfs.ext4 -> rootfs.ext2
+-rwxr-xr-x 1 root root      748 Jan  2 04:18 start-qemu.sh
+===DONE===
