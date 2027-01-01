@@ -1,0 +1,3 @@
+=== all ROOTFS_EXT4 lines in .config ===
+=== grep buildroot config.in for the toggle symbol ===
+===DONE===
