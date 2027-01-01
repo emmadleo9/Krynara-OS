@@ -1,0 +1,26 @@
+=== lines ===
+14 /mnt/d/klynara-move-work/Krynara-OS/krynara-core/buildroot/_build3.log
+=== tail ===
+[7m>>>   Finalizing host directory[27m
+[7m>>>   Finalizing target directory[27m
+mkdir -p /root/buildroot-2024.02.9/output/host/etc/meson
+sed -e "s%@TARGET_CFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0', '-D_FORTIFY_SOURCE=1'@PKG_TARGET_CFLAGS@%g" -e "s%@TARGET_LDFLAGS@%@PKG_TARGET_LDFLAGS@%g" -e "s%@TARGET_CXXFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0', '-D_FORTIFY_SOURCE=1'@PKG_TARGET_CXXFLAGS@%g" -e "s%@TARGET_FCFLAGS@%'-O2', '-g0'@PKG_TARGET_FCFLAGS@%g"         -e "s%@TARGET_CC@%/root/buildroot-2024.02.9/output/host/bin/x86_64-buildroot-linux-gnu-gcc%g" -e "s%@TARGET_CXX@%/bin/false%g" -e "s%@TARGET_AR@%/root/buildroot-2024.02.9/output/host/bin/x86_64-buildroot-linux-gnu-gcc-ar%g" -e "s%@TARGET_FC@%/bin/false%g" -e "s%@TARGET_STRIP@%/root/buildroot-2024.02.9/output/host/bin/x86_64-buildroot-linux-gnu-strip%g" -e "s%@TARGET_ARCH@%x86_64%g" -e "s%@TARGET_CPU@%%g" -e "s%@TARGET_ENDIAN@%little%g" -e "s%@TARGET_FCFLAGS@%%g" -e "s%@TARGET_CFLAGS@%%g" -e "s%@TARGET_LDFLAGS@%%g" -e "s%@TARGET_CXXFLAGS@%%g" -e "s%@BR2_CMAKE@%/usr/bin/cmake%g" -e "s%@PKGCONF_HOST_BINARY@%/root/buildroot-2024.02.9/output/host/bin/pkgconf%g" -e "s%@HOST_DIR@%/root/buildroot-2024.02.9/output/host%g" -e "s%@STAGING_DIR@%/root/buildroot-2024.02.9/output/host/x86_64-buildroot-linux-gnu/sysroot%g" -e "s%@STATIC@%false%g" /root/buildroot-2024.02.9/support/misc/cross-compilation.conf.in > /root/buildroot-2024.02.9/output/host/etc/meson/cross-compilation.conf.in
+sed         -e "s%@TARGET_CC@%/root/buildroot-2024.02.9/output/host/bin/x86_64-buildroot-linux-gnu-gcc%g" -e "s%@TARGET_CXX@%/bin/false%g" -e "s%@TARGET_AR@%/root/buildroot-2024.02.9/output/host/bin/x86_64-buildroot-linux-gnu-gcc-ar%g" -e "s%@TARGET_FC@%/bin/false%g" -e "s%@TARGET_STRIP@%/root/buildroot-2024.02.9/output/host/bin/x86_64-buildroot-linux-gnu-strip%g" -e "s%@TARGET_ARCH@%x86_64%g" -e "s%@TARGET_CPU@%%g" -e "s%@TARGET_ENDIAN@%little%g" -e "s%@TARGET_FCFLAGS@%'-O2', '-g0'%g" -e "s%@TARGET_CFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0', '-D_FORTIFY_SOURCE=1'%g" -e "s%@TARGET_LDFLAGS@%%g" -e "s%@TARGET_CXXFLAGS@%'-D_LARGEFILE_SOURCE', '-D_LARGEFILE64_SOURCE', '-D_FILE_OFFSET_BITS=64', '-O2', '-g0', '-D_FORTIFY_SOURCE=1'%g" -e "s%@BR2_CMAKE@%/usr/bin/cmake%g" -e "s%@PKGCONF_HOST_BINARY@%/root/buildroot-2024.02.9/output/host/bin/pkgconf%g" -e "s%@HOST_DIR@%/root/buildroot-2024.02.9/output/host%g" -e "s%@STAGING_DIR@%/root/buildroot-2024.02.9/output/host/x86_64-buildroot-linux-gnu/sysroot%g" -e "s%@STATIC@%false%g" /root/buildroot-2024.02.9/support/misc/cross-compilation.conf.in > /root/buildroot-2024.02.9/output/host/etc/meson/cross-compilation.conf
+/usr/bin/sed -i -e '/# GENERIC_SERIAL$/s~^.*#~console::respawn:/sbin/getty -L  console 0 vt100 #~' /root/buildroot-2024.02.9/output/target/etc/inittab
+/usr/bin/sed -i -e '/^#.*-o remount,rw \/$/s~^#\+~~' /root/buildroot-2024.02.9/output/target/etc/inittab
+if grep -q CONFIG_ASH=y /root/buildroot-2024.02.9/output/build/busybox-1.36.1/.config; then grep -qsE '^/bin/ash$' /root/buildroot-2024.02.9/output/target/etc/shells || echo "/bin/ash" >> /root/buildroot-2024.02.9/output/target/etc/shells; fi
+if grep -q CONFIG_HUSH=y /root/buildroot-2024.02.9/output/build/busybox-1.36.1/.config; then grep -qsE '^/bin/hush$' /root/buildroot-2024.02.9/output/target/etc/shells || echo "/bin/hush" >> /root/buildroot-2024.02.9/output/target/etc/shells; fi
+# Remove any existing certificates under /etc/ssl/certs
+rm -f /root/buildroot-2024.02.9/output/target/etc/ssl/certs/*
+# Create symlinks to certificates under /etc/ssl/certs
+# and generate the bundle
+cd /root/buildroot-2024.02.9/output/target ; for i in `find usr/share/ca-certificates -name "*.crt" | LC_COLLATE=C sort` ; do ln -sf ../../../$i etc/ssl/certs/`basename ${i} .crt`.pem ; cat $i ; done >/root/buildroot-2024.02.9/output/build/ca-certificates.crt
+=== images ===
+total 34952
+drwxr-xr-x 2 root root     4096 Jan  2 03:21 .
+drwxr-xr-x 6 root root     4096 Dec 26 21:32 ..
+-rw-r--r-- 1 root root 15647744 Jan  2 03:21 bzImage
+-rw-r--r-- 1 root root 14342144 Jan  2 03:53 rootfs.cpio
+-rw-r--r-- 1 root root  5782362 Jan  2 03:53 rootfs.cpio.gz
+-rwxr-xr-x 1 root root      748 Jan  2 03:21 start-qemu.sh
+===DONE===
