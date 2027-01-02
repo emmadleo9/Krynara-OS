@@ -29,9 +29,14 @@ if ! grep -q '^emmad:' "$PASSWD"; then
     grep -q '^emmad:' "$SHADOW" || echo 'emmad:!:0:0:99999:7:::' >> "$SHADOW"
 fi
 
+# Set emmad password (sha512crypt for "krynara") so normal login works
+if grep -q '^emmad:' "$SHADOW"; then
+    sed -i 's|^emmad:[^:]*:|emmad:$6$Q4g34nHKHTQ3JgD0$lVIdXmsZBG5xJgPC/FlhoDBEKPT/HG9LM9exeJVsR.uZ3HrcXkp.pITF9lw1wWchlr/KgMOk0FTVanNKkKsir.:|' "$SHADOW"
+fi
+
 # Root password locked (no password login as root)
 if grep -q '^root:' "$SHADOW"; then
-    sed -i 's/^root:[^:]*:/root:\*:/' "$SHADOW"
+    sed -i 's/^root:[^:]*:/root:*:/' "$SHADOW"
 else
     echo 'root:*:0:0:99999:7:::' >> "$SHADOW"
 fi

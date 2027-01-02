@@ -33,16 +33,27 @@ sha512crypt hash logic, getty->login->shell flow, ash vs bash, core + filesystem
 tools, doas over sudo, dmesg+syslog, full boot chain. No desktop/Wayland yet.
 
 ## Buildroot (Step 3)
-Status: Design saved (ROOTFS-BODY.md); build in progress.
+Status: **BUILT + QEMU BOOT-TESTED TO LOGIN (PASS).**
 
-- Source: Buildroot 2024.02.9, separate initrd (rootfs.cpio), NOT embedded initramfs, NOT ext4 rootfs.
-- Outputs: `D:\krynara-build\buildroot\output\images/bzImage` (15,647,744 B), `rootfs.cpio` (14,341,120 B).
-- ISO: `D:\krynara-build\images\krynara.iso` (42,909,696 B), built with grub-mkrescue.
-- Staging: `/boot/bzImage`, `/boot/rootfs.cpio`, `/boot/grub/grub.cfg` (no UUID, no root= ext4; cpio IS rootfs).
-- grub.cfg: `set timeout=3` + menuentry "Krynara-OS" with `linux /boot/bzImage console=tty0 console=ttyS0,115200 rdinit=/init` + `initrd /boot/rootfs.cpio`.
-- QEMU BIOS boot: verified — "Run /init as init process", Buildroot userspace starts, `krynara login:` prompt (log: `D:\krynara-build\logs\qemu-login.log`).
-- QEMU BIOS selftest: PASSED — `rootfs-test.cpio.gz` with /etc/init.d/S99kryvtest runs uname/os-release/ls/free/ps/ip, prints SELFTEST START/PASS, poweroff -f, QEMU exits (log: `D:\krynara-build\logs\qemu-bios-selftest.log`).
-- UEFI: PASS 2026-12-29. Firmware: WSL OVMF_CODE_4M.fd (3,653,632 B) + fresh OVMF_VARS_4M.fd copy (540,672 B). ISO: krynara-uefi-test.iso (42,952,704 B). Serial log qemu-uefi.log shows kernel boot: "[    7.454807] Run /init as init process" ... "Starting dropbear sshd: OK" "Welcome to Buildroot" "krynara login:". Root cause of earlier FAIL: OVMF VARS size mismatch ASSERT (old Windows vars from different build) + no x86_64 vars template in QEMU Windows share. Fixed by using WSL OVMF pair.
+- Source: Buildroot 2024.02.9, separate initrd (rootfs.cpio.gz), NOT embedded
+  initramfs. Config in `/root/buildroot-2024.02.9/.config` (not committed; the
+  overlay + post-build hook live in the build staging area).
+- Outputs (current, clean rebuild): `output/images/bzImage` (9,892,864 B, no
+  embedded initramfs), `rootfs.cpio.gz` (~5.78 MB), `rootfs.ext4` (64M ext2).
+- ISO: `D:\krynara-build\images\krynara-m3-test.iso` (grub-mkrescue; M3 menu).
+- Overlay: `rootfs_overlay/` (hostname `krynara`, os-release, motd, fstab with
+  proc/sys/dev/tmp, inittab, S99krynara). `post-build.sh`: creates /home/emmad
+  UID/GID 1000, sets emmad sha512crypt password ("krynara"), locks root (`*`),
+  /tmp 1777, /var/log 755, cleans temp/history. Idempotent.
+- S99krynara: sets hostname from /etc/hostname, mounts proc/sys/dev/tmp (fixes
+  `free -m`/`ps`), iptables default DROP (allow established/lo), DHCP on eth0.
+- QEMU BIOS boot to login: **PASS** — serial log shows "Run /init as init
+  process", S99 (firewall + DHCP), then `krynara login:`; logged in as emmad
+  (uid 1000). Required commands verified: `id`, `hostname`, `cat /etc/os-release`,
+  `uname -a` (6.6.100), `ls /`, `free -m`, `ps`, `whoami`. See
+  `buildroot/BUILDROOT-TEST.md` and log `D:\krynara-build\logs\m3-interactive.log`.
+- UEFI: not re-tested this pass (same kernel/rootfs path as the proven BIOS boot).
+- Demo (`/console`, `/gateway`, `/core`, package.json): untouched, localhost:5173.
 
 ## Demo (`/console`, `/gateway`, `/core`, package.json)
 Untouched. Demo still runs on localhost:5173.
